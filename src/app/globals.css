@@ -1,0 +1,270 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap");
+@import "tailwindcss";
+
+/* ─── Tailwind v4 Theme ─────────────────────────────────── */
+@theme {
+  /* Colors */
+  --color-dark:         #030712;
+  --color-dark-surface: #0f172a;
+  --color-dark-deep:    #000000;
+  
+  --color-cyan:         #06b6d4;
+  --color-cyan-light:   #22d3ee;
+  --color-purple:       #a855f7;
+  --color-purple-light: #c084fc;
+  
+  /* Fonts */
+  --font-family-display: "Outfit", system-ui, sans-serif;
+  --font-family-body:    "Inter", system-ui, sans-serif;
+
+  /* Animations */
+  --animate-marquee:       marquee 40s linear infinite;
+  --animate-pulse-ring:    waPulse 2s ease-out infinite;
+  --animate-float:         float 6s ease-in-out infinite;
+  --animate-fade-up:       fadeUp 0.7s ease forwards;
+  --animate-spin-slow:     spin 20s linear infinite;
+}
+
+/* ─── CSS Variables ─────────── */
+:root {
+  --dark:        #030712;
+  --dark-surface:#0f172a;
+  --dark-deep:   #000000;
+  --cyan:        #06b6d4;
+  --cyan-light:  #22d3ee;
+  --purple:      #a855f7;
+  --purple-light:#c084fc;
+  
+  --glass:       rgba(15,23,42,0.65);
+  --glass-border:rgba(6,182,212,0.15);
+
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-body:    "Inter", system-ui, sans-serif;
+}
+
+/* ─── Base Styles ─────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--dark);
+  color: #ffffff;
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--dark-deep); }
+::-webkit-scrollbar-thumb { background: var(--purple); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--cyan); }
+
+
+/* ─── Typography ────────────────────────────────────────── */
+.font-playfair { font-family: var(--font-display) !important; }
+.font-inter    { font-family: var(--font-body) !important; }
+
+.text-gradient-gold, .text-gradient-neon {
+  background: linear-gradient(135deg, var(--cyan-light) 0%, var(--purple-light) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Glass ─────────────────────────────────────────────── */
+.glass {
+  background: var(--glass);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--glass-border);
+}
+.glass-subtle {
+  background: rgba(255,255,255,0.02);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+/* ─── Buttons ───────────────────────────────────────────── */
+.btn-gold, .btn-neon {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, var(--cyan), var(--purple));
+  color: #ffffff;
+  font-weight: 700;
+  font-family: var(--font-body);
+  letter-spacing: 0.08em;
+  padding: 14px 32px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: box-shadow .3s ease, transform .2s ease;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+.btn-gold:hover, .btn-neon:hover {
+  box-shadow: 0 8px 48px rgba(168,85,247,.4), 0 0 0 1px var(--cyan);
+  transform: translateY(-2px);
+}
+
+.btn-outline-gold, .btn-outline-neon {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--cyan-light);
+  font-weight: 600;
+  font-family: var(--font-body);
+  letter-spacing: 0.08em;
+  padding: 13px 28px;
+  border-radius: 8px;
+  border: 1px solid var(--cyan);
+  cursor: pointer;
+  transition: all .3s ease;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+.btn-outline-gold:hover, .btn-outline-neon:hover {
+  background: rgba(6,182,212,.08);
+  box-shadow: 0 0 32px rgba(6,182,212,.25), inset 0 0 0 1px var(--cyan);
+}
+
+/* ─── Section Headings ──────────────────────────────────── */
+.section-label {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--cyan);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.section-label::before {
+  content: "";
+  display: block;
+  width: 32px;
+  height: 2px;
+  background: var(--cyan);
+  opacity: 0.8;
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  font-weight: 800;
+  line-height: 1.12;
+  color: #fff;
+}
+
+.section-subtext {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.7;
+  max-width: 520px;
+}
+
+/* ─── Neon Rule ─────────────────────────────────────────── */
+.gold-rule, .neon-rule {
+  width: 48px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--cyan), var(--purple));
+  margin: 14px 0 20px;
+  box-shadow: 0 0 10px var(--cyan);
+}
+
+/* ─── Card Base ─────────────────────────────────────────── */
+.card-base {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 16px;
+  transition: border-color .3s ease, box-shadow .3s ease;
+}
+.card-base:hover {
+  border-color: rgba(6,182,212,0.3);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(168,85,247,0.3);
+}
+
+/* ─── Marquee ───────────────────────────────────────────── */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 40s linear infinite;
+}
+.marquee-track:hover { animation-play-state: paused; }
+
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ─── Animations ────────────────────────────────────────── */
+@keyframes waPulse {
+  0%   { transform: scale(1); opacity: .7; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+.wa-pulse-ring { animation: waPulse 2s ease-out infinite; }
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-18px); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Noise texture overlay ─────────────────────────────── */
+.noise::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── Reduced Motion ────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+  .marquee-track { animation: none !important; }
+}
+
+/* ─── Lenis ─────────────────────────────────────────────── */
+html.lenis { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+
+/* ─── Input focus ring ──────────────────────────────────── */
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: rgba(6,182,212,.5) !important;
+  box-shadow: 0 0 0 3px rgba(6,182,212,.15);
+}
+
+/* ─── Meteor Animation ──────────────────────────────────── */
+@keyframes meteor {
+  0% { transform: rotate(215deg) translateX(0); opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: rotate(215deg) translateX(-1000px); opacity: 0; }
+}
+.animate-meteor {
+  animation: meteor 5s linear infinite;
+}
+
+/* ─── 3D Grid Move Animation ────────────────────────────── */
+@keyframes gridMove {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 60px; }
+}

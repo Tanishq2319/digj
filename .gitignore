@@ -1,0 +1,5 @@
+# GitHub File Size Limit workarounds (100MB+)
+.next/
+node_modules/
+
+# Intentionally NOT ignoring .env files as per user request
